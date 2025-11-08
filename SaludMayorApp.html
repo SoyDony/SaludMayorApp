@@ -1,0 +1,1182 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="filename" content="SaludMayorApp.html">
+    <title>SALUD MAYOR - App para Adultos Mayores</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Noto+Sans:wght@400;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5.4.2/dist/echarts.min.js"></script>
+    <style>
+        :root {
+            --primary: #2a7aa2;
+            --secondary: #4db6ac;
+            --accent: #ff7043;
+            --emergency: #e53935;
+            --light: #f5f7fa;
+            --dark: #263238;
+            --success: #43a047;
+            --font-lg: 24px;
+            --font-xl: 28px;
+            --font-xxl: 34px;
+            --shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        
+        body {
+            font-family: 'Noto Sans', 'Roboto', sans-serif;
+            background: linear-gradient(135deg, #e0f7fa 0%, #bbdefb 100%);
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            padding: 20px;
+            color: var(--dark);
+            min-height: 100vh;
+        }
+        
+        .container {
+            width: 375px;
+            height: 812px;
+            background: white;
+            border-radius: 30px;
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            margin: 15px;
+            position: relative;
+        }
+        
+        .header {
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            padding: 24px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+            z-index: 10;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        .app-logo {
+            display: flex;
+            align-items: center;
+        }
+        
+        .app-logo-icon {
+            background: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+        }
+        
+        .logo-svg {
+            width: 40px;
+            height: 40px;
+        }
+        
+        .app-logo h1 {
+            color: white;
+            font-size: var(--font-xxl);
+            font-weight: 700;
+            line-height: 1.2;
+        }
+        
+        .header-actions {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .header-btn {
+            background: rgba(255,255,255,0.2);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+            border: 1px solid rgba(255,255,255,0.3);
+            transition: all 0.3s;
+        }
+        
+        .header-btn:hover {
+            background: rgba(255,255,255,0.3);
+            transform: scale(1.05);
+        }
+        
+        .content {
+            flex: 1;
+            overflow-y: auto;
+            padding: 20px;
+            position: relative;
+        }
+        
+        .welcome-section {
+            text-align: center;
+            padding: 15px 0 25px;
+            border-bottom: 2px solid #eceff1;
+            margin-bottom: 25px;
+        }
+        
+        .welcome-section h2 {
+            font-size: var(--font-xl);
+            color: var(--primary);
+            margin-bottom: 5px;
+            font-weight: 700;
+        }
+        
+        .welcome-section p {
+            font-size: var(--font-lg);
+            color: #78909c;
+        }
+        
+        .feature-card {
+            background: white;
+            border-radius: 20px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: var(--shadow);
+            border-left: 6px solid var(--primary);
+        }
+        
+        .card-title {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .card-title i {
+            font-size: 30px;
+            background: #e3f2fd;
+            color: var(--primary);
+            width: 55px;
+            height: 55px;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+        }
+        
+        .card-title h3 {
+            font-size: var(--font-xl);
+            font-weight: 700;
+            color: var(--dark);
+            flex: 1;
+        }
+        
+        .big-button {
+            display: flex;
+            align-items: center;
+            background: #e3f2fd;
+            font-size: var(--font-lg);
+            border: none;
+            border-radius: 18px;
+            padding: 23px 20px;
+            margin-bottom: 15px;
+            width: 100%;
+            text-align: left;
+            transition: all 0.3s;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+        
+        .big-button .icon {
+            font-size: 30px;
+            width: 60px;
+            height: 60px;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 20px;
+            color: white;
+            transition: all 0.3s;
+        }
+        
+        .icon-turnos {
+            background-color: var(--primary);
+        }
+        
+        .icon-medicacion {
+            background-color: var(--secondary);
+        }
+        
+        .icon-info {
+            background-color: #5c6bc0;
+        }
+        
+        .icon-emergencia {
+            background-color: var(--emergency);
+        }
+        
+        .big-button:hover, .big-button:active {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+        }
+        
+        .big-button:hover .icon {
+            transform: scale(1.1);
+        }
+        
+        .button-text {
+            flex: 1;
+        }
+        
+        .button-text p {
+            color: #78909c;
+            font-size: 18px;
+            margin-top: 4px;
+        }
+        
+        .emergency-call {
+            background: linear-gradient(to right, var(--emergency), #ff7043);
+            padding: 35px 20px;
+            text-align: center;
+            border-radius: 20px;
+            color: white;
+            margin-top: 10px;
+            font-size: var(--font-xl);
+            font-weight: 700;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            box-shadow: 0 8px 15px rgba(229, 57, 53, 0.3);
+            transition: all 0.3s;
+        }
+        
+        .emergency-call i {
+            font-size: 48px;
+            margin-bottom: 15px;
+            background: rgba(255,255,255,0.2);
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: pulse 1.5s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+        
+        .emergency-call:active {
+            transform: scale(0.98);
+        }
+        
+        .bottom-nav {
+            display: flex;
+            justify-content: space-around;
+            background: white;
+            padding: 10px 0;
+            border-top: 1px solid #eceff1;
+            box-shadow: 0 -2px 10px rgba(0,0,0,0.05);
+        }
+        
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            font-size: 20px;
+            color: #90a4ae;
+            text-decoration: none;
+            padding: 12px 15px;
+            border-radius: 15px;
+            transition: all 0.3s;
+        }
+        
+        .nav-item i {
+            font-size: 28px;
+            margin-bottom: 5px;
+        }
+        
+        .nav-item.active {
+            background: #e3f2fd;
+            color: var(--primary);
+            transform: translateY(-5px);
+        }
+        
+        .nav-item span {
+            font-size: 18px;
+        }
+        
+        /* Página de medicamentos */
+        .med-container {
+            display: flex;
+            align-items: center;
+            padding: 20px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+            margin-bottom: 15px;
+            border-left: 4px solid var(--secondary);
+        }
+        
+        .med-icon {
+            width: 70px;
+            height: 70px;
+            border-radius: 15px;
+            background: #e0f2f1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            color: var(--secondary);
+            margin-right: 20px;
+        }
+        
+        .med-info {
+            flex: 1;
+        }
+        
+        .med-info h4 {
+            font-size: 22px;
+            margin-bottom: 5px;
+            color: var(--dark);
+        }
+        
+        .med-time {
+            font-size: 20px;
+            color: var(--primary);
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+        }
+        
+        .med-time i {
+            margin-right: 8px;
+            color: var(--secondary);
+        }
+        
+        .med-action {
+            background: var(--success);
+            width: 50px;
+            height: 50px;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 20px;
+            cursor: pointer;
+            border: none;
+            transition: all 0.3s;
+        }
+        
+        .med-action:hover {
+            background: #388e3c;
+            transform: scale(1.1);
+        }
+        
+        /* Página de emergencia */
+        .emergency-option {
+            background: white;
+            padding: 30px;
+            text-align: center;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            margin-bottom: 20px;
+            transition: all 0.3s;
+            border: 3px solid #ffebee;
+        }
+        
+        .emergency-option:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+        
+        .emergency-option i {
+            font-size: 42px;
+            background: #ffebee;
+            color: var(--emergency);
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 15px;
+        }
+        
+        .emergency-option h4 {
+            font-size: 24px;
+            margin-bottom: 10px;
+            color: var(--dark);
+        }
+        
+        .emergency-option p {
+            font-size: 20px;
+            color: #78909c;
+        }
+        
+        .emergency-contacts {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .contact-circle {
+            background: #e3f2fd;
+            border-radius: 50%;
+            width: 90px;
+            height: 90px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto;
+            color: var(--primary);
+            font-size: 22px;
+            font-weight: 700;
+            transition: all 0.3s;
+        }
+        
+        .contact-circle:active {
+            transform: scale(0.95);
+        }
+        
+        .contact-circle i {
+            font-size: 30px;
+            margin-bottom: 5px;
+        }
+        
+        /* Info médica */
+        .info-section {
+            background: white;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            padding: 25px;
+            margin-bottom: 20px;
+        }
+        
+        .info-title {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #eceff1;
+        }
+        
+        .info-title i {
+            font-size: 28px;
+            color: var(--primary);
+            margin-right: 15px;
+        }
+        
+        .info-title h3 {
+            font-size: var(--font-xl);
+            color: var(--dark);
+            font-weight: 700;
+        }
+        
+        .info-content {
+            font-size: var(--font-lg);
+            line-height: 1.5;
+        }
+        
+        .info-field {
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eceff1;
+        }
+        
+        .info-label {
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+        
+        .info-value {
+            color: var(--dark);
+            font-size: 22px;
+        }
+        
+        /* Gráfico */
+        .chart-container {
+            width: 100%;
+            height: 250px;
+            margin: 20px 0;
+        }
+        
+        /* Soporte */
+        .support-option {
+            background: white;
+            padding: 25px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            box-shadow: var(--shadow);
+            transition: all 0.3s;
+        }
+        
+        .support-option:hover {
+            transform: translateY(-5px);
+        }
+        
+        .support-icon {
+            width: 70px;
+            height: 70px;
+            border-radius: 20px;
+            background: #e3f2fd;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            color: var(--primary);
+            margin-right: 20px;
+        }
+        
+        .support-text {
+            flex: 1;
+        }
+        
+        .support-text h4 {
+            font-size: 22px;
+            color: var(--dark);
+            margin-bottom: 5px;
+        }
+        
+        .support-text p {
+            font-size: 20px;
+            color: #78909c;
+        }
+        
+        /* Ensamble para mostrar múltiples páginas */
+        .pages-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            padding: 20px;
+            gap: 30px;
+            max-width: 1800px;
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+    <div class="pages-container">
+        <!-- Página de inicio -->
+        <div class="container">
+            <div class="header">
+                <div class="app-logo">
+                    <div class="app-logo-icon">
+                        <svg class="logo-svg" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M19 3H5C3.9 3 3 3.9 3 5V19C3 20.1 3.9 21 5 21H19C20.1 21 21 20.1 21 19V5C21 3.9 20.1 3 19 3ZM15.36 15.34C15.61 15.19 15.75 14.91 15.75 14.62V9.38C15.75 9.09 15.61 8.81 15.36 8.66L12.36 6.78C12.14 6.65 11.87 6.65 11.66 6.78L8.65 8.66C8.39 8.81 8.25 9.09 8.25 9.38V14.62C8.25 14.91 8.39 15.19 8.64 15.34L11.64 17.22C11.86 17.35 12.13 17.35 12.34 17.22L15.35 15.34H15.36Z" fill="#2a7aa2"/>
+                        </svg>
+                    </div>
+                    <h1>SALUD<br>MAYOR</h1>
+                </div>
+                <div class="header-actions">
+                    <button class="header-btn"><i class="fas fa-bell"></i></button>
+                    <button class="header-btn"><i class="fas fa-user-md"></i></button>
+                </div>
+            </div>
+            
+            <div class="content">
+                <div class="welcome-section">
+                    <h2>¡Bienvenido, Carlos!</h2>
+                    <p>Hoy es miércoles, 5 de junio</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="card-title">
+                        <i class="fas fa-calendar-check"></i>
+                        <h3>Turnos Médicos</h3>
+                    </div>
+                    
+                    <div class="big-button">
+                        <div class="icon icon-turnos">
+                            <i class="fas fa-calendar-plus"></i>
+                        </div>
+                        <div class="button-text">
+                            <strong>Agendar Nuevo Turno</strong>
+                            <p>Hospital General - Dr. Martínez</p>
+                        </div>
+                    </div>
+                    
+                    <div class="big-button">
+                        <div class="icon icon-turnos">
+                            <i class="fas fa-eye"></i>
+                        </div>
+                        <div class="button-text">
+                            <strong>Ver Próximos Turnos</strong>
+                            <p>3 turnos programados</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="card-title">
+                        <i class="fas fa-pills"></i>
+                        <h3>Medicación</h3>
+                    </div>
+                    
+                    <div class="big-button">
+                        <div class="icon icon-medicacion">
+                            <i class="fas fa-bell"></i>
+                        </div>
+                        <div class="button-text">
+                            <strong>Recordatorios</strong>
+                            <p>Próxima dosis a las 14:00</p>
+                        </div>
+                    </div>
+                    
+                    <div class="big-button">
+                        <div class="icon icon-medicacion">
+                            <i class="fas fa-list"></i>
+                        </div>
+                        <div class="button-text">
+                            <strong>Mis Medicamentos</strong>
+                            <p>5 medicamentos activos</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="emergency-call">
+                    <i class="fas fa-exclamation-circle"></i>
+                    EMERGENCIA
+                </div>
+            </div>
+            
+            <div class="bottom-nav">
+                <div class="nav-item active">
+                    <i class="fas fa-home"></i>
+                    <span>Inicio</span>
+                </div>
+                <div class="nav-item">
+                    <i class="fas fa-pills"></i>
+                    <span>Medicación</span>
+                </div>
+                <div class="nav-item">
+                    <i class="fas fa-info-circle"></i>
+                    <span>Información</span>
+                </div>
+                <div class="nav-item">
+                    <i class="fas fa-cog"></i>
+                    <span>Ajustes</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Página de Medicamentos -->
+        <div class="container">
+            <div class="header">
+                <div class="app-logo">
+                    <div class="app-logo-icon">
+                        <svg class="logo-svg" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M19 3H5C3.9 3 3 3.9 3 5V19C3 20.1 3.9 21 5 21H19C20.1 21 21 20.1 21 19V5C21 3.9 20.1 3 19 3ZM15.36 15.34C15.61 15.19 15.75 14.91 15.75 14.62V9.38C15.75 9.09 15.61 8.81 15.36 8.66L12.36 6.78C12.14 6.65 11.87 6.65 11.66 6.78L8.65 8.66C8.39 8.81 8.25 9.09 8.25 9.38V14.62C8.25 14.91 8.39 15.19 8.64 15.34L11.64 17.22C11.86 17.35 12.13 17.35 12.34 17.22L15.35 15.34H15.36Z" fill="#2a7aa2"/>
+                        </svg>
+                    </div>
+                    <h1>Medicación</h1>
+                </div>
+                <div class="header-actions">
+                    <button class="header-btn"><i class="fas fa-plus"></i></button>
+                    <button class="header-btn"><i class="fas fa-search"></i></button>
+                </div>
+            </div>
+            
+            <div class="content">
+                <div class="welcome-section">
+                    <h2>Control de Medicación</h2>
+                    <p>Registro de dosis y recordatorios</p>
+                </div>
+                
+                <div class="med-container">
+                    <div class="med-icon">
+                        <i class="fas fa-heartbeat"></i>
+                    </div>
+                    <div class="med-info">
+                        <h4>Cardiopress</h4>
+                        <p class="med-time"><i class="fas fa-clock"></i> 08:00 y 20:00</p>
+                        <p>1 comprimido por toma</p>
+                    </div>
+                    <button class="med-action">
+                        <i class="fas fa-check"></i>
+                    </button>
+                </div>
+                
+                <div class="med-container">
+                    <div class="med-icon">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <div class="med-info">
+                        <h4>Memorix</h4>
+                        <p class="med-time"><i class="fas fa-clock"></i> 12:00</p>
+                        <p>1 cápsula con alimentos</p>
+                    </div>
+                    <button class="med-action">
+                        <i class="fas fa-check"></i>
+                    </button>
+                </div>
+                
+                <div class="med-container">
+                    <div class="med-icon">
+                        <i class="fas fa-bone"></i>
+                    </div>
+                    <div class="med-info">
+                        <h4>Calcifenil</h4>
+                        <p class="med-time"><i class="fas fa-clock"></i> 10:00</p>
+                        <p>2 comprimidos</p>
+                    </div>
+                    <button class="med-action">
+                        <i class="fas fa-check"></i>
+                    </button>
+                </div>
+                
+                <div class="big-button">
+                    <div class="icon icon-medicacion">
+                        <i class="fas fa-calendar"></i>
+                    </div>
+                    <div class="button-text">
+                        <strong>Calendario Completo</strong>
+                        <p>Ver todos mis horarios</p>
+                    </div>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="card-title">
+                        <i class="fas fa-camera"></i>
+                        <h3>Fotos de Medicación</h3>
+                    </div>
+                    
+                    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px;">
+                        <div style="background: #e0f7fa; border-radius: 12px; height: 100px; display: flex; align-items: center; justify-content: center; font-size: 40px; color: #00838f;">
+                            <i class="fas fa-plus"></i>
+                        </div>
+                        <div style="background: #e0f7fa; border-radius: 12px; height: 100px; display: flex; align-items: center; justify-content: center; font-size: 40px; color: #00838f;">
+                            <i class="fas fa-plus"></i>
+                        </div>
+                        <div style="background: #e0f7fa; border-radius: 12px; height: 100px; display: flex; align-items: center; justify-content: center; font-size: 40px; color: #00838f;">
+                            <i class="fas fa-plus"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="bottom-nav">
+                <div class="nav-item">
+                    <i class="fas fa-home"></i>
+                    <span>Inicio</span>
+                </div>
+                <div class="nav-item active">
+                    <i class="fas fa-pills"></i>
+                    <span>Medicación</span>
+                </div>
+                <div class="nav-item">
+                    <i class="fas fa-info-circle"></i>
+                    <span>Información</span>
+                </div>
+                <div class="nav-item">
+                    <i class="fas fa-cog"></i>
+                    <span>Ajustes</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Página de Emergencia -->
+        <div class="container">
+            <div class="header">
+                <div class="app-logo">
+                    <div class="app-logo-icon">
+                        <svg class="logo-svg" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M19 3H5C3.9 3 3 3.9 3 5V19C3 20.1 3.9 21 5 21H19C20.1 21 21 20.1 21 19V5C21 3.9 20.1 3 19 3ZM15.36 15.34C15.61 15.19 15.75 14.91 15.75 14.62V9.38C15.75 9.09 15.61 8.81 15.36 8.66L12.36 6.78C12.14 6.65 11.87 6.65 11.66 6.78L8.65 8.66C8.39 8.81 8.25 9.09 8.25 9.38V14.62C8.25 14.91 8.39 15.19 8.64 15.34L11.64 17.22C11.86 17.35 12.13 17.35 12.34 17.22L15.35 15.34H15.36Z" fill="#2a7aa2"/>
+                        </svg>
+                    </div>
+                    <h1>Emergencia</h1>
+                </div>
+                <div class="header-actions">
+                    <button class="header-btn"><i class="fas fa-medkit"></i></button>
+                </div>
+            </div>
+            
+            <div class="content">
+                <div class="emergency-call">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <div style="margin-top: 15px;">LLAMAR A EMERGENCIA</div>
+                </div>
+                
+                <div class="emergency-option">
+                    <i class="fas fa-user-injured"></i>
+                    <h4>Necesito Ayuda Médica</h4>
+                    <p>Contactar con servicios de emergencia</p>
+                </div>
+                
+                <div class="emergency-option">
+                    <i class="fas fa-map-marked-alt"></i>
+                    <h4>Me He Perdido</h4>
+                    <p>Compartir mi ubicación con familiares</p>
+                </div>
+                
+                <div class="emergency-option">
+                    <i class="fas fa-file-medical"></i>
+                    <h4>Mostrar Info Médica</h4>
+                    <p>Alergias, medicamentos y contacto</p>
+                </div>
+                
+                <div style="margin-top: 25px;">
+                    <h3 style="font-size: var(--font-xl); margin-bottom: 15px; text-align: center;">Contactos de Emergencia</h3>
+                    <div class="emergency-contacts">
+                        <div class="contact-circle">
+                            <i class="fas fa-user"></i>
+                            María
+                        </div>
+                        <div class="contact-circle">
+                            <i class="fas fa-user"></i>
+                            Javier
+                        </div>
+                        <div class="contact-circle">
+                            <i class="fas fa-hospital"></i>
+                            Urgencias
+                        </div>
+                        <div class="contact-circle">
+                            <i class="fas fa-user-md"></i>
+                            Dr. García
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="bottom-nav">
+                <div class="nav-item">
+                    <i class="fas fa-home"></i>
+                    <span>Inicio</span>
+                </div>
+                <div class="nav-item">
+                    <i class="fas fa-pills"></i>
+                    <span>Medicación</span>
+                </div>
+                <div class="nav-item">
+                    <i class="fas fa-info-circle"></i>
+                    <span>Información</span>
+                </div>
+                <div class="nav-item">
+                    <i class="fas fa-cog"></i>
+                    <span>Ajustes</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Página de Información Médica -->
+        <div class="container">
+            <div class="header">
+                <div class="app-l logo">
+                    <div class="app-logo-icon">
+                        <svg class="logo-svg" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M19 3H5C3.9 3 3 3.9 3 5V19C3 20.1 3.9 21 5 21H19C20.1 21 21 20.1 21 19V5C21 3.9 20.1 3 19 3ZM15.36 15.34C15.61 15.19 15.75 14.91 15.75 14.62V9.38C15.75 9.09 15.61 8.81 15.36 8.66L12.36 6.78C12.14 6.65 11.87 6.65 11.66 6.78L8.65 8.66C8.39 8.81 8.25 9.09 8.25 9.38V14.62C8.25 14.91 8.39 15.19 8.64 15.34L11.64 17.22C11.86 17.35 12.13 17.35 12.34 17.22L15.35 15.34H15.36Z" fill="#2a7aa2"/>
+                        </svg>
+                    </div>
+                    <h1>Información</h1>
+                </div>
+                <div class="header-actions">
+                    <button class="header-btn"><i class="fas fa-map-marker-alt"></i></button>
+                </div>
+            </div>
+            
+            <div class="content">
+                <div class="welcome-section">
+                    <h2>Información de Salud</h2>
+                    <p>Historial médico y recursos</p>
+                </div>
+                
+                <div class="info-section">
+                    <div class="info-title">
+                        <i class="fas fa-file-medical"></i>
+                        <h3>Historia Clínica</h3>
+                    </div>
+                    <div class="info-content">
+                        <div class="info-field">
+                            <div class="info-label">Alergias</div>
+                            <div class="info-value">Penicilina</div>
+                        </div>
+                        <div class="info-field">
+                            <div class="info-label">Enfermedades Crónicas</div>
+                            <div class="info-value">Hipertensión, Artritis</div>
+                        </div>
+                        <div class="info-field">
+                            <div class="info-label">Cirugías Previas</div>
+                            <div class="info-value">Reemplazo de cadera (2018)</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="info-section">
+                    <div class="info-title">
+                        <i class="fas fa-stethoscope"></i>
+                        <h3>Médicos de Referencia</h3>
+                    </div>
+                    <div style="font-size: var(--font-lg)">
+                        <div style="padding: 15px 0; border-bottom: 1px solid #eceff1;">
+                            <strong>Dra. Laura González</strong><br>
+                            <div>Cardióloga</div>
+                            <div>(+34) 911 234 567</div>
+                        </div>
+                        <div style="padding: 15px 0;">
+                            <strong>Dr. Marcos Herrera</strong><br>
+                            <div>Traumatólogo</div>
+                            <div>(+34) 922 345 678</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="info-section">
+                    <div class="info-title">
+                        <i class="fas fa-pills"></i>
+                        <h3>Medicación Actual</h3>
+                    </div>
+                    <div id="chart-meds" class="chart-container"></div>
+                </div>
+                
+                <div class="big-button">
+                    <div class="icon icon-info">
+                        <i class="fas fa-hand-holding-heart"></i>
+                    </div>
+                    <div class="button-text">
+                        <strong>Convenios PAMI</strong>
+                        <p>Descuentos y beneficios</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="bottom-nav">
+                <div class="nav-item">
+                    <i class="fas fa-home"></i>
+                    <span>Inicio</span>
+                </div>
+                <div class="nav-item">
+                    <i class="fas fa-pills"></i>
+                    <span>Medicación</span>
+                </div>
+                <div class="nav-item active">
+                    <i class="fas fa-info-circle"></i>
+                    <span>Información</span>
+                </div>
+                <div class="nav-item">
+                    <i class="fas fa-cog"></i>
+                    <span>Ajustes</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Página de Ajustes -->
+        <div class="container">
+            <div class="header">
+                <div class="app-logo">
+                    <div class="app-logo-icon">
+                        <svg class="logo-svg" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M19 3H5C3.9 3 3 3.9 3 5V19C3 20.1 3.9 21 5 21H19C20.1 21 21 20.1 21 19V5C21 3.9 20.1 3 19 3ZM15.36 15.34C15.61 15.19 15.75 14.91 15.75 14.62V9.38C15.75 9.09 15.61 8.81 15.36 8.66L12.36 6.78C12.14 6.65 11.87 6.65 11.66 6.78L8.65 8.66C8.39 8.81 8.25 9.09 8.25 9.38V14.62C8.25 14.91 8.39 15.19 8.64 15.34L11.64 17.22C11.86 17.35 12.13 17.35 12.34 17.22L15.35 15.34H15.36Z" fill="#2a7aa2"/>
+                        </svg>
+                    </div>
+                    <h1>Ajustes</h1>
+                </div>
+                <div class="header-actions">
+                    <button class="header-btn"><i class="fas fa-key"></i></button>
+                </div>
+            </div>
+            
+            <div class="content">
+                <div class="welcome-section">
+                    <h2>Configuración</h2>
+                    <p>Personaliza tu experiencia</p>
+                </div>
+                
+                <div style="margin-bottom: 20px; display: flex; align-items: center; justify-content: space-between; padding: 20px; background: white; border-radius: 20px; box-shadow: var(--shadow);">
+                    <div style="display: flex; align-items: center;">
+                        <div style="width: 70px; height: 70px; background: #e3f2fd; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 28px; color: var(--primary); margin-right: 15px;">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div>
+                            <div style="font-size: var(--font-xl); font-weight: 700;">Carlos</div>
+                            <div style="font-size: var(--font-lg); color: #78909c;">Usuario Senior</div>
+                        </div>
+                    </div>
+                    <button style="background: var(--primary); width: 50px; height: 50px; border-radius: 15px; border: none; color: white;">
+                        <i class="fas fa-edit"></i>
+                    </button>
+                </div>
+                
+                <div class="support-option">
+                    <div class="support-icon">
+                        <i class="fas fa-font"></i>
+                    </div>
+                    <div class="support-text">
+                        <h4>Tamaño de Texto</h4>
+                        <p>Aumentar tamaño para mejor lectura</p>
+                    </div>
+                    <i class="fas fa-chevron-right" style="font-size: 24px; color: #90a4ae;"></i>
+                </div>
+                
+                <div class="support-option">
+                    <div class="support-icon">
+                        <i class="fas fa-moon"></i>
+                    </div>
+                    <div class="support-text">
+                        <h4>Modo Oscuro</h4>
+                        <p>Activar para reducir fatiga visual</p>
+                    </div>
+                    <label class="switch" style="margin-left: auto;">
+                        <input type="checkbox">
+                        <span class="slider round"></span>
+                    </label>
+                </div>
+                
+                <div class="support-option">
+                    <div class="support-icon">
+                        <i class="fas fa-bell"></i>
+                    </div>
+                    <div class="support-text">
+                        <h4>Recordatorios</h4>
+                        <p>Configurar alarmas y sonidos</p>
+                    </div>
+                    <i class="fas fa-chevron-right" style="font-size: 24px; color: #90a4ae;"></i>
+                </div>
+                
+                <div class="support-option">
+                    <div class="support-icon">
+                        <i class="fas fa-microphone-alt"></i>
+                    </div>
+                    <div class="support-text">
+                        <h4>Control por Voz</h4>
+                        <p>Habla para controlar la aplicación</p>
+                    </div>
+                    <label class="switch" style="margin-left: auto;">
+                        <input type="checkbox" checked>
+                        <span class="slider round"></span>
+                    </label>
+                </div>
+                
+                <div class="support-option">
+                    <div class="support-icon">
+                        <i class="fas fa-user-shield"></i>
+                    </div>
+                    <div class="support-text">
+                        <h4>Modo Familiar</h4>
+                        <p>Compartir información con familiares</p>
+                    </div>
+                    <label class="switch" style="margin-left: auto;">
+                        <input type="checkbox" checked>
+                        <span class="slider round"></span>
+                    </label>
+                </div>
+                
+                <div class="support-option">
+                    <div class="support-icon">
+                        <i class="fas fa-life-ring"></i>
+                    </div>
+                    <div class="support-text">
+                        <h4>Soporte Técnico</h4>
+                        <p>Contactar con nuestro equipo</p>
+                    </div>
+                    <i class="fas fa-chevron-right" style="font-size: 24px; color: #90a4ae;"></i>
+                </div>
+            </div>
+            
+            <div class="bottom-nav">
+                <div class="nav-item">
+                    <i class="fas fa-home"></i>
+                    <span>Inicio</span>
+                </div>
+                <div class="nav-item">
+                    <i class="fas fa-pills"></i>
+                    <span>Medicación</span>
+                </div>
+                <div class="nav-item">
+                    <i class="fas fa-info-circle"></i>
+                    <span>Información</span>
+                </div>
+                <div class="nav-item active">
+                    <i class="fas fa-cog"></i>
+                    <span>Ajustes</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Inicializar gráfico de medicación
+        document.addEventListener('DOMContentLoaded', function() {
+            const chart = echarts.init(document.getElementById('chart-meds'));
+            
+            const option = {
+                tooltip: {
+                    trigger: 'item',
+                    formatter: '{b}: {c} comprimidos/día'
+                },
+                legend: {
+                    bottom: 10,
+                    left: 'center',
+                    data: ['Cardiopress', 'Memorix', 'Calcifenil', 'Digoxina'],
+                    textStyle: {
+                        fontSize: 16
+                    }
+                },
+                series: [{
+                    type: 'pie',
+                    radius: ['35%', '60%'],
+                    center: ['50%', '40%'],
+                    avoidLabelOverlap: false,
+                    itemStyle: {
+                        borderRadius: 10,
+                        borderColor: '#fff',
+                        borderWidth: 2
+                    },
+                    label: {
+                        show: false,
+                        position: 'center',
+                        fontSize: 18
+                    },
+                    emphasis: {
+                        label: {
+                            show: true,
+                            fontSize: 20,
+                            fontWeight: 'bold'
+                        }
+                    },
+                    labelLine: {
+                        show: false
+                    },
+                    data: [
+                        { value: 2, name: 'Cardiopress', itemStyle: {color: '#4db6ac'} },
+                        { value: 1, name: 'Memorix', itemStyle: {color: '#5c6bc0'} },
+                        { value: 2, name: 'Calcifenil', itemStyle: {color: '#ffa726'} },
+                        { value: 1, name: 'Digoxina', itemStyle: {color: '#26c6da'} }
+                    ]
+                }],
+                textStyle: {
+                    fontSize: 18
+                }
+            };
+            
+            chart.setOption(option);
+            
+            // Manejar eventos de clic
+            const bigButtons = document.querySelectorAll('.big-button, .emergency-option, .med-action, .emergency-call');
+            
+            bigButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    this.style.transform = 'scale(0.97)';
+                    setTimeout(() => {
+                        this.style.transform = '';
+                    }, 150);
+                });
+            });
+        });
+    </script>
+</body>
+</html>
